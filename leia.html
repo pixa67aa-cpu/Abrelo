@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ola Leia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    background: #07060f;
+    font-family: "Helvetica Neue", system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .halo {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 0;
+  }
+  .halo.a { width: 55vmax; height: 55vmax; background: #5b2bff; top: -20%; left: -15%; animation: d1 18s ease-in-out infinite alternate; }
+  .halo.b { width: 45vmax; height: 45vmax; background: #ff2b8f; bottom: -25%; right: -15%; animation: d2 22s ease-in-out infinite alternate; }
+  .halo.c { width: 35vmax; height: 35vmax; background: #00d4ff; top: 40%; left: 55%; animation: d3 26s ease-in-out infinite alternate; }
+
+  @keyframes d1 { to { transform: translate(25%, 20%) scale(1.25); } }
+  @keyframes d2 { to { transform: translate(-30%, -18%) scale(1.35); } }
+  @keyframes d3 { to { transform: translate(-20%, 25%) scale(0.8); } }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #estrellas { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .estrela {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: titilar var(--dur) ease-in-out infinite alternate;
+  }
+  @keyframes titilar {
+    from { opacity: 0.1; transform: scale(0.6); }
+    to   { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  #particulas { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .particula {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: rgba(180,150,255,0.8);
+    box-shadow: 0 0 8px rgba(180,150,255,0.9);
+    animation: subir var(--dur) linear infinite;
+  }
+  @keyframes subir {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-105vh) translateX(var(--dx)); opacity: 0; }
+  }
+
+  #escena {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 780px;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frase {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(1.6rem, 6vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    opacity: 0;
+  }
+
+  .frase.in  { animation: entrar 0.9s cubic-bezier(.16,1,.3,1) forwards; }
+  .frase.out { animation: sair 0.7s ease forwards; }
+
+  @keyframes entrar { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes sair   { to   { opacity: 0; transform: translateY(-50px); } }
+
+  .sub {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.34em;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+
+  #corazon {
+    position: fixed;
+    right: 14px;
+    bottom: 12px;
+    font-size: 11px;
+    color: rgba(255, 60, 120, 0.3);
+    z-index: 6;
+    pointer-events: none;
+    animation: latex 3.4s ease-in-out infinite;
+  }
+  @keyframes latex {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50%      { transform: scale(1.25); opacity: 0.55; }
+  }
+
+  #tequero {
+    position: fixed;
+    left: 12px;
+    bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.12);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  #firma {
+    position: fixed;
+    top: 14px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.15);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  #hora {
+    position: fixed;
+    top: 14px;
+    left: 16px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.15);
+    z-index: 6;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="halo a"></div>
+<div class="halo b"></div>
+<div class="halo c"></div>
+
+<div id="estrellas"></div>
+<div id="particulas"></div>
+
+<div id="escena"></div>
+
+<div id="hora"></div>
+<div id="firma">feito para ti</div>
+<div id="tequero">te quiero</div>
+<div id="corazon">&#9829;</div>
+
+<script>
+  var frases = [
+    { texto: "Hola Leia",           sub: "abre ben os ollos" },
+    { texto: "¿Qué tal?",           sub: "" },
+    { texto: "Espero que bien",     sub: "de verdade" },
+    { texto: "Alguén se acordou",   sub: "" },
+    { texto: "de ti",               sub: "" },
+    { texto: "Mira ben ao redor",   sub: "hai algo escondido" },
+    { texto: "Que teñas un bo día", sub: "" },
+    { texto: "E sonríe",            sub: "queda ben en ti" }
+  ];
+
+  var DURACION = 3000;
+  var escena = document.getElementById("escena");
+  var indice = 0;
+
+  function dormir(ms) {
+    return new Promise(function (r) { setTimeout(r, ms); });
+  }
+
+  function crearEstrellas() {
+    var cont = document.getElementById("estrellas");
+    for (var i = 0; i < 70; i++) {
+      var e = document.createElement("div");
+      e.className = "estrela";
+      e.style.left = (Math.random() * 100) + "%";
+      e.style.top = (Math.random() * 100) + "%";
+      e.style.setProperty("--dur", (2 + Math.random() * 4).toFixed(2) + "s");
+      e.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+      var t = (1 + Math.random() * 2).toFixed(1);
+      e.style.width = t + "px";
+      e.style.height = t + "px";
+      cont.appendChild(e);
+    }
+  }
+
+  function crearParticulas() {
+    var cont = document.getElementById("particulas");
+    for (var i = 0; i < 26; i++) {
+      var p = document.createElement("div");
+      p.className = "particula";
+      p.style.left = (Math.random() * 100) + "%";
+      p.style.setProperty("--dur", (9 + Math.random() * 10).toFixed(2) + "s");
+      p.style.setProperty("--dx", ((Math.random() - 0.5) * 160).toFixed(0) + "px");
+      p.style.animationDelay = (Math.random() * 12).toFixed(2) + "s";
+      var t2 = (2 + Math.random() * 3).toFixed(1);
+      p.style.width = t2 + "px";
+      p.style.height = t2 + "px";
+      cont.appendChild(p);
+    }
+  }
+
+  function reloxo() {
+    var d = new Date();
+    var hh = ("0" + d.getHours()).slice(-2);
+    var mm = ("0" + d.getMinutes()).slice(-2);
+    document.getElementById("hora").textContent = hh + ":" + mm;
+  }
+
+  function mostrar(i) {
+    var f = frases[i];
+    var div = document.createElement("div");
+    div.className = "frase";
+    div.textContent = f.texto;
+
+    if (f.sub) {
+      var s = document.createElement("span");
+      s.className = "sub";
+      s.textContent = f.sub;
+      div.appendChild(s);
+    }
+
+    escena.appendChild(div);
+
+    setTimeout(function () { div.classList.add("in"); }, 50);
+
+    setTimeout(function () {
+      div.classList.remove("in");
+      div.classList.add("out");
+    }, DURACION);
+
+    setTimeout(function () {
+      if (div.parentNode) { div.parentNode.removeChild(div); }
+    }, DURACION + 700);
+  }
+
+  function bucle() {
+    mostrar(indice);
+    indice = (indice + 1) % frases.length;
+    setTimeout(bucle, DURACION + 700);
+  }
+
+  crearEstrellas();
+  crearParticulas();
+  reloxo();
+  setInterval(reloxo, 15000);
+  bucle();
+</script>
+
+</body>
+</html>
+
