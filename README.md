@@ -1,1 +1,1 @@
-Para ti Leia
+Tutorial: Abre el 2º archivo, copialo, ve a aplicativos, entra en KATE, dale a New File, pega el texto, dale a guardar, lo guardas, entras al sitio donde lo guardaste y renombralo poniendole al final .html, dale doble click y disfruta
